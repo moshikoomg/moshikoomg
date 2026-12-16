@@ -2386,6 +2386,10 @@ let lastDay=today();
 setInterval(()=>{if(busy)return;if(today()!==lastDay){lastDay=today();render(true)}else render(false)},60000);
 document.addEventListener('visibilitychange',async()=>{if(document.hidden||busy)return;try{if(await pull())render(true);else render(false);setCloud('ok')}catch(e){setCloud('off')}});
 let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>render(false),150)});
+const APP_V='2026-12-16b';
+async function checkUpdate(){try{const u=location.href.split('#')[0].split('?')[0];const r=await fetch(u+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const APP_V='([^']+)'/);
+  if(m&&m[1]!==APP_V&&sessionStorage.getItem('masa_upd')!==m[1]){sessionStorage.setItem('masa_upd',m[1]);location.replace(u+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}}
+setTimeout(checkUpdate,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 render(true);if(S.profile.onboarded)showTab('today');
 (async()=>{
   await Promise.race([initCloud(),sleep(6000)]);

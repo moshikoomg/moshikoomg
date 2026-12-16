@@ -542,6 +542,39 @@ textarea.inp{width:100%;resize:none}
 .tile .ico[style*="font-size:34px"],.tile .ico[style*="font-size:36px"]{font-size:27px!important}
 
 /* ===== v6: polished today, NLP, tasks, purposeful motion ===== */
+.eqCard{background:linear-gradient(160deg,#fff,#fff6dc);border-radius:24px;padding:12px 14px 12px;box-shadow:0 4px 0 #efdcae,0 10px 22px rgba(120,90,20,.08);margin-bottom:4px}
+.eqTop{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--muted)}
+.eqN{text-align:center;margin-top:-4px}.eqN b{font-family:'Secular One',Rubik;font-weight:400;font-size:58px;line-height:1;color:#2f7d0e;display:inline-block;letter-spacing:.5px}
+.eqN.bump b{animation:eqpop .7s ease}@keyframes eqpop{40%{transform:scale(1.12);color:#4fb51f}}
+.eqL{text-align:center;font-weight:800;font-size:13px;color:var(--ink);margin-top:2px}.eqL em{font-style:normal;color:#2f7d0e}
+.mmH{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 6px;font-size:12px;font-weight:900;color:var(--muted)}
+.mmap{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}.mmap.n60{grid-template-columns:repeat(20,1fr);gap:3px}
+.mm{display:block;aspect-ratio:1;border-radius:5px;background:#efe8d6}
+.mm.none{background:#f6f1e4}.mm.miss{background:#e9e1cc}.mm.rest{background:#e4dcf5}
+.mm.min,.mm.part{background:#b9e98d}.mm.part{opacity:.55}.mm.std{background:#3c9a14}.mm.up{background:linear-gradient(135deg,#ffd84a,#f2a900)}
+.mm.now{outline:2px solid var(--red);outline-offset:1px}
+.mmL{display:flex;gap:12px;justify-content:center;margin-top:8px;font-size:11px;font-weight:800;color:var(--muted)}.mmL span{display:flex;align-items:center;gap:4px}.mmL .mm{width:11px;border-radius:3px}
+.grs{display:grid;gap:8px}
+.gr{display:block;width:100%;text-align:right;background:#fff;border:0;border-radius:18px;padding:10px 13px;font-family:inherit;color:var(--ink);box-shadow:0 3px 0 #efe5c9;cursor:pointer}
+.gr .gh{display:flex;justify-content:space-between;font-weight:800;font-size:14px}.gr .gh b{color:#2f7d0e}
+.gr .gb{height:8px;border-radius:5px;background:#efe8d6;margin:7px 0 5px;overflow:hidden}.gr .gb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8ddf4a,#3c9a14)}
+.gr small{font-size:12px;font-weight:700;color:var(--muted)}.gr.ready{outline:2.5px solid #f2a900}.gr.ready small{color:#a06a00;font-weight:900}.gr.ready .gb i{background:linear-gradient(90deg,#ffd84a,#f2a900)}
+.gr.paused .gb i{background:#b9e98d}
+.hab3{gap:10px;padding:8px 8px;min-height:58px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hab3 .em{width:40px;height:40px;font-size:22px;cursor:pointer}
+.hab3 .nm{flex:1;font-size:15px;font-weight:800;line-height:1.3}.hab3 .nm b{font-weight:700;color:var(--muted)}
+.hab3 .hq{flex:none;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit}
+.hab3 .hqm{background:#eef8e4;color:#3c8a14}.hab3 .hqu{background:#fff3cf}
+.hab3.open{box-shadow:0 3px 0 #ffc9cd,0 6px 14px rgba(120,90,20,.06);border:2px solid #ffe1e3}
+.hab3.open:active{background:#f1fce6}
+.hab3 .res{flex:none;font-size:12.5px;font-weight:900;border-radius:99px;padding:5px 11px;background:#3c9a14;color:#fff;white-space:nowrap}
+.hab3.lv-min{background:#f4fbec}.hab3.lv-min .res{background:#b9e98d;color:#2f6a0c}
+.hab3.lv-up{background:#fff8e1;box-shadow:0 3px 0 #f5dc94}.hab3.lv-up .res{background:linear-gradient(#ffd84a,#f2a900);color:#5a3a00}
+.hab3.locked .res{background:#ece6d6;color:#8a8370}
+.hab3 .x2p{flex:none;font-size:11px;font-weight:900;background:#3b2f7a;color:#ffe08a;border-radius:99px;padding:3px 7px}
+.hHint{text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin:2px 0 4px;opacity:.8}
+.card2.idle{font-size:13.5px;font-weight:700;color:var(--muted);text-align:center}
+.clH .hab3{margin-bottom:0}
 .tHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .ring.sm{width:60px;height:60px;background:radial-gradient(circle,#fffdf6 56%,transparent 57%),conic-gradient(#ffb020 calc(var(--p)*360deg),#f3e6c7 0)}
 .ring.sm b{font-size:18px}.ring.sm small{font-size:9.5px}
@@ -930,7 +963,7 @@ function lvOf(d,id){if(!d)return null;if(d.lv&&d.lv[id])return d.lv[id];if(d.min
 function stdHistory(h,n=14){const out=[];let k=today();for(let i=0;out.length<n&&i<60;i++){if(k<startKey())break;if(habitsOn(k).some(x=>x.id===h.id))out.push({k,d:S.days[k]});k=addDays(k,-1)}return out}
 function stdStreak(h){
   const st=stdOf(h);const since=(st&&st.since)||startKey();let n=0;const hist=stdHistory(h,30);
-  for(let i=0;i<hist.length;i++){const {k,d}=hist[i];if(k<since)break;const lv=lvOf(d,h.id);if(i===0&&!lv)continue;if(lv==='std'||lv==='up')n++;else break}
+  for(let i=0;i<hist.length;i++){const {k,d}=hist[i];if(k<since)break;const lv=lvOf(d,h.id);if(i===0&&!lv)continue;if(lv==='std'||lv==='up')n++;else if(lv==='min')continue;else break}
   return n;
 }
 function minRun(h){let n=0;const hist=stdHistory(h,10);for(let i=0;i<hist.length;i++){const lv=lvOf(hist[i].d,h.id);if(i===0&&!lv)continue;if(lv==='min')n++;else break}return n}
@@ -1018,17 +1051,25 @@ function askUp(id){
 }
 
 /* habit row (min / std / up) */
+function habTarget(h){const sd=stdOf(h);if(!sd)return '';return String(h.name).includes(String(sd.val))?'':fmtStd(sd)}
 function habRow(h,st,d){
   if(st==='past')st=habSt(h);const late=st==='late';if(late)st='open';
-  const lv=lvOf(d,h.id);const sd=stdOf(h);const t=stdStatus(h);const v=d.val&&d.val[h.id];const wasLate=d.late&&d.late[h.id];
-  const meta=`<span class="stdTag ${t.cls}">${t.txt}</span><span>↘ ${esc(minOf(h))}</span>${late?`<span class="stdTag x2t">🌙 ×${LATE_X} XP</span>`:''}`;
-  let right;
-  if(lv)right=`<span class="tag lv-${lv}">${lv==='min'?'↘ מתחת לסטנדרט':lv==='up'?`🚀 ניצחתי${v?' · '+v:''}`:'✓ סטנדרט'}${wasLate?' 🌙':''}</span>`;
-  else if(st==='open')right=`<span class="hbs3"><button class="hbm" data-min="${h.id}">↘ מתחת</button><button class="hbf" data-full="${h.id}">✓ ${sd?esc(fmtStd(sd)):'סטנדרט'}</button><button class="hbu" data-up="${h.id}">🚀 לנצח</button></span>`;
-  else right=`<span class="tag">${st==='wait'?'🌙 '+hhmm(closeWin().a):st==='past'?'—':'🔒'}</span>`;
-  return `<div class="hab hab2${lv?' done':(st!=='open'?' locked':' open')}"><span class="em">${esc(h.emoji)}</span><span class="nm" data-std="${h.id}">${esc(h.name)}<small class="hm">${meta}</small></span>${right}</div>`;
+  const lv=lvOf(d,h.id);const v=d.val&&d.val[h.id];const wasLate=d.late&&d.late[h.id];const tg=habTarget(h);
+  const nm=`<span class="nm">${esc(h.name)}${tg?`<b> • ${esc(tg)}</b>`:''}</span>`;
+  const em=`<span class="em" data-std="${h.id}">${esc(h.emoji)}</span>`;
+  if(lv){const r=lv==='min'?'↘ מתחת':lv==='up'?`🚀${v?' '+v:''}`:'✓';
+    return `<div class="hab hab3 done lv-${lv}" data-std="${h.id}">${em}${nm}<span class="res">${r}${wasLate?' 🌙':''}</span></div>`}
+  if(st==='open')return `<div class="hab hab3 open${late?' late':''}" data-full="${h.id}"><button class="hq hqm" data-min="${h.id}" aria-label="מתחת לסטנדרט">↘</button>${em}${nm}<button class="hq hqu" data-up="${h.id}" aria-label="לנצח את הסטנדרט">🚀</button></div>`;
+  const lk=st==='wait'?'🌙 '+hhmm(closeWin().a):st==='past'?'—':'🔒 '+secById(h.sec).start;
+  return `<div class="hab hab3 locked" data-std="${h.id}">${em}${nm}<span class="res">${lk}</span></div>`;
 }
-function bindHabRows(root){root.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>markHabit(b.dataset.full,'std'));root.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>markHabit(b.dataset.min,'min'));root.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>askUp(b.dataset.up));root.querySelectorAll('[data-std]').forEach(b=>b.onclick=()=>openStd(b.dataset.std))}
+function bindHabRows(root){
+  const stop=f=>e=>{e.stopPropagation();f()};
+  root.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>markHabit(b.dataset.full,'std'));
+  root.querySelectorAll('[data-min]').forEach(b=>b.onclick=stop(()=>markHabit(b.dataset.min,'min')));
+  root.querySelectorAll('[data-up]').forEach(b=>b.onclick=stop(()=>askUp(b.dataset.up)));
+  root.querySelectorAll('[data-std]').forEach(b=>b.onclick=stop(()=>openStd(b.dataset.std)));
+}
 /* in-app reminder banner */
 function renderRemind(){
   const el=$('remind');if(!el)return;el.style.display='none';
@@ -2077,22 +2118,47 @@ function showTab(t){
 }
 function refreshPage(){if(TAB==='today')renderToday();else if(TAB==='plan')renderPlan();else if(TAB==='col')renderCol()}
 
+function equity(){let n=0;for(const k in S.days){const d=S.days[k];if(d&&d.done)n+=Object.keys(d.done).length}const A=S.assets||{};return n+(A.tasks||0)+(S.tasks||[]).filter(t=>t.done).length+(A.nlp||0)+(A.plan||0)}
+function dayTier(k){
+  if(k<startKey()||k>today())return 'none';if(isRestDay(k))return 'rest';const d=S.days[k];if(!d||!d.done)return k===today()?'none':'miss';
+  const ids=Object.keys(d.done).filter(id=>habitById(id));if(!ids.length)return k===today()?'none':'miss';
+  const lvs=ids.map(id=>lvOf(d,id));const met=doneCount(k)>=need(k);
+  const t=lvs.includes('up')?'up':lvs.includes('std')?'std':'min';return met?t:'part';
+}
+let EQ_SHOWN=null,MAP_N=30;
+function miniMap(){let c='';for(let i=MAP_N-1;i>=0;i--){const k=addDays(today(),-i);c+=`<i class="mm ${dayTier(k)}${i===0?' now':''}"></i>`}return c}
+function growthCard(){
+  const hs=habitsOn(today()).concat(S.settings.habits).filter((h,i,a)=>stdOf(h)&&a.indexOf(h)===i);if(!hs.length)return '';
+  const d=day();const rows=hs.map(h=>{const st=stdOf(h);return {h,st,n:Math.min(stdStreak(h),st.win||7),w:st.win||7}}).sort((a,b)=>b.n/b.w-a.n/a.w).slice(0,2);
+  return rows.map(({h,st,n,w})=>{const nx=raiseVal(st);const paused=lvOf(d,h.id)==='min';const ready=n>=w;
+    const txt=ready?`מוכן לעלות ל-${nx} ${esc(st.unit)} ›`:paused?`⏸ יום חלש – הספירה ממתינה, לא נמחקת`:`עוד ${w-n} ${w-n===1?'יום':'ימים'} להעלאה ל-${nx} ${esc(st.unit)}`;
+    return `<button class="gr${ready?' ready':''}${paused?' paused':''}" data-gr="${h.id}"><div class="gh"><span>${esc(h.emoji)} ${esc(h.name.replace(String(st.val),'').trim()||h.name)}</span><b>${esc(fmtStd(st))}</b></div><div class="gb"><i style="width:${n/w*100}%"></i></div><small>${txt}</small></button>`}).join('');
+}
+function countUp(el,from,to){const t0=performance.now(),dur=700;const f=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3))).toLocaleString('he-IL');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);el.parentElement.classList.remove('bump');void el.offsetWidth;el.parentElement.classList.add('bump')}
 function renderToday(){
   const d=day();const L=lessonToday();const slot=moodSlot();const lv=lvlOf(S.xp||0);const g=goal();const qs=questState();const all=qs.every(o=>o.ok);
   const hs=habitsOn(today());const shab=isShabbatNow();const T=S.tasks||[];const doneT=T.filter(t=>t.done).length;const R=nlpRecommend();
   const H=(ic,title,act)=>`<div class="secH"><span>${ic} ${title}</span>${act||''}</div>`;
-  let h=`<div class="tHead"><div><h1>היום שלי</h1><div class="sub" style="margin:0">${new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})} · יום ${Math.min(dayNum(),365)}/365</div></div>
-   <div class="ring sm" style="--p:${Math.min(1,(d.xp||0)/g)}"><b>${d.xp||0}</b><small>/${g}</small></div></div>`;
+  const eq=equity();const eqToday=Object.keys(d.done||{}).length;
+  let h=`<div class="eqCard"><div class="eqTop"><span>${new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})} · יום ${Math.min(dayNum(),365)}/365</span><div class="ring sm" style="--p:${Math.min(1,(d.xp||0)/g)}"><b>${d.xp||0}</b><small>/${g}</small></div></div>
+    <div class="eqN"><b id="eqNum">${(EQ_SHOWN!==null&&EQ_SHOWN<eq?EQ_SHOWN:eq).toLocaleString('he-IL')}</b></div>
+    <div class="eqL">פעולות מצטברות בבנק שלך${eqToday?` · <em>+${eqToday} היום</em>`:''}</div>
+    <div class="mmH"><span>הרזומה שלך</span><button class="lnk" id="mmT">${MAP_N} ימים ⇄</button></div>
+    <div class="mmap n${MAP_N}">${miniMap()}</div>
+    <div class="mmL"><span><i class="mm min"></i>מתחת</span><span><i class="mm std"></i>סטנדרט</span><span><i class="mm up"></i>ניצחון</span></div></div>`;
   if(shab)h+=`<div class="card2 shab">🕯️ <b>שבת שלום</b> – מנוחה מלאה. היומן והתרגילים פתוחים אם תרצה, בלי חובה.</div>`;
-  if(!S.settings.push&&!shab)h+=`<div id="tPush" class="blk">${pushBox()}</div>`;
-  if(S.plan&&!shab)h+=`<div class="card2"><div class="secH" style="margin:0 0 6px"><span>🗺️ הצעד של היום</span></div><button class="chk-row${d.planStep?' on':''}" id="tStep"><i>${d.planStep?'✓':''}</i><span>${esc(S.plan.todayStep||'')}</span></button></div>`;
+  if(!shab){const gc=growthCard();if(gc)h+=H('📈','העלאת הסטנדרט','<button class="lnk" id="tStdAll">כל הסטנדרטים ›</button>')+`<div class="grs">${gc}</div>`}
   if(!shab){
-    h+=H('✅',`הרגלים <small>${doneCount(today())}/${hs.length}</small>`,'<span><button class="lnk" id="tStdAll">📏 קו הסטנדרט</button> <button class="lnk" id="tEditH">✏️</button></span>');
-    secs().forEach(s=>{const sh=hs.filter(x=>x.sec===s.id);if(!sh.length)return;const st=secState(s);
-      if(st==='open'||S.settings.testMode){h+=`<div class="subH">${s.mark} ${esc(s.short)} · פתוח עכשיו ${chOf(s.id).flag?'🚩':''}</div>`;sh.forEach(x=>{h+=habRow(x,st,d)})}
-      else if(st==='past'&&inClose()&&sh.some(x=>!d.done[x.id])){h+=`<div class="subH">${s.mark} ${esc(s.short)} · 🌙 לפני שעוצמים עיניים · ×${LATE_X} XP</div>`;sh.forEach(x=>{h+=habRow(x,st,d)})}
-      else h+=`<div class="secMini${st==='past'?' past':''}"><span>${s.mark} ${esc(s.short)}</span><span class="mE">${sh.map(x=>`<i class="${d.done[x.id]?'ok':''}">${esc(x.emoji)}</i>`).join('')}</span><small>${st==='past'?(chOf(s.id).flag?'🚩 הושלם':`${sh.filter(x=>d.done[x.id]).length}/${sh.length}${sh.some(x=>!d.done[x.id])&&closeWin()&&nowMins()<closeWin().a?' · חוזר 🌙 '+hhmm(closeWin().a):''}`):'נפתח ב-'+s.start}</small></div>`});
+    const open=secs().filter(s=>{const sh=hs.filter(x=>x.sec===s.id);if(!sh.length)return false;const st=secState(s);return st==='open'||S.settings.testMode||(st==='past'&&inClose()&&sh.some(x=>!d.done[x.id]))});
+    const late=open.length&&open.every(s=>secState(s)==='past');
+    const ttl=!open.length?'הרגלים':late?`🌙 לפני שעוצמים עיניים <small>×${LATE_X} XP</small>`:open.map(s=>`${s.mark} ${esc(s.name)}`).join(' · ');
+    h+=H('',ttl,'<button class="lnk" id="tEditH">✏️</button>');
+    if(open.length){open.forEach(s=>hs.filter(x=>x.sec===s.id).forEach(x=>{h+=habRow(x,secState(s),d)}));h+=`<div class="hHint">לחיצה = ✓ סטנדרט · ↘ מתחת · 🚀 לנצח · האייקון = עריכה</div>`}
+    else{const nx=secs().find(s=>secState(s)==='future'&&hs.some(x=>x.sec===s.id));const cw=closeWin();
+      h+=`<div class="card2 idle">${nx?`${nx.mark} הפרק הבא – <b>${esc(nx.name)}</b> נפתח ב-${nx.start}`:hs.some(x=>!d.done[x.id])&&cw&&nowMins()<cw.a?`🌙 מה שנשאר פתוח חוזר ב-${hhmm(cw.a)} עם ניקוד כפול`:`✓ היום נסגר · ${doneCount(today())}/${hs.length} הרגלים`}</div>`}
   }
+  if(S.plan&&!shab)h+=`<div class="card2"><div class="secH" style="margin:0 0 6px"><span>🗺️ הצעד של היום</span></div><button class="chk-row${d.planStep?' on':''}" id="tStep"><i>${d.planStep?'✓':''}</i><span>${esc(S.plan.todayStep||'')}</span></button></div>`;
+  if(!S.settings.push&&!shab)h+=`<div id="tPush" class="blk">${pushBox()}</div>`;
   h+=H('📝',`משימות <small>${T.length-doneT} פתוחות</small>`,doneT?`<button class="lnk sweep" id="tClear">🧹 נקה ${doneT} שהושלמו</button>`:'');
   h+=`<div class="card2 tasks">${T.map(t=>`<div class="task${t.done?' on':''}" data-task="${t.id}"><button class="tck" data-tt="${t.id}"><i>${t.done?'✓':''}</i></button><span class="ttx" data-te="${t.id}">${esc(t.text)}</span><button class="tdel" data-td="${t.id}">✕</button></div>`).join('')}
    <div class="addrow" style="margin-top:${T.length?8:0}px"><input class="inp" id="tNew" placeholder="משימה חדשה… (Enter להוספה)"><button class="btn sm" id="tAdd">+</button></div></div>`;
@@ -2107,6 +2173,9 @@ function renderToday(){
     h+=qs.map(o=>`<div class="quest${o.ok?' ok':''}"><span class="qe">${o.q.e}</span><div class="qt"><b>${o.q.t}</b><div class="qbar"><i style="width:${o.p/o.n*100}%"></i></div></div><span class="qn">${o.p}/${o.n}</span></div>`).join('')+
     `<button class="chest${all&&!d.qChest?' ready':''}${d.qChest?' open':''}" id="qChest">${d.qChest?'🧰 נאסף היום ✓':(all?'🧰 פתח את תיבת המשימות!':'🔒 תיבת המשימות')}</button>`}
   const pg=$('pToday');pg.innerHTML=h;
+  {const el=$('eqNum');if(EQ_SHOWN!==null&&eq>EQ_SHOWN)countUp(el,EQ_SHOWN,eq);EQ_SHOWN=eq}
+  $('mmT').onclick=()=>{MAP_N=MAP_N===30?60:30;renderToday()};
+  pg.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>{const h=habitById(b.dataset.gr);if(b.classList.contains('ready'))raiseStd(h);else openStd(h.id)});
   bindMoods(pg,v=>{$('moodR').textContent=moodReply(v)});if($('tPush'))bindPushBox($('tPush'),renderToday);
   $('tLesson').onclick=openLesson;$('tState').onclick=stateChange;if($('qChest'))$('qChest').onclick=claimChest;
   if($('tStep'))$('tStep').onclick=()=>{const d=day();if(d.planStep)return;d.planStep=true;save();sfx.pop();addXP(10);$('tStep').classList.add('on','popchk');setTimeout(renderToday,400)};
@@ -2317,7 +2386,7 @@ let lastDay=today();
 setInterval(()=>{if(busy)return;if(today()!==lastDay){lastDay=today();render(true)}else render(false)},60000);
 document.addEventListener('visibilitychange',async()=>{if(document.hidden||busy)return;try{if(await pull())render(true);else render(false);setCloud('ok')}catch(e){setCloud('off')}});
 let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>render(false),150)});
-render(true);
+render(true);if(S.profile.onboarded)showTab('today');
 (async()=>{
   await Promise.race([initCloud(),sleep(6000)]);
   probeAI();checkBadges();
